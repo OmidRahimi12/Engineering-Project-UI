@@ -1,0 +1,2251 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>معراج آفاق | مدیریت پروژه‌های انجنیری</title>
+    <style>
+      :root {
+        --navy: #142b4a;
+        --blue: #2463a6;
+        --blue2: #eaf2fb;
+        --ink: #17283d;
+        --muted: #718096;
+        --line: #e6ebf1;
+        --bg: #f5f7fa;
+        --white: #fff;
+        --green: #16845b;
+        --greenbg: #e8f6ef;
+        --orange: #b86b13;
+        --orangebg: #fff4e5;
+        --red: #bd4545;
+        --redbg: #fff0ef;
+        --purple: #7156b5;
+        --shadow: 0 8px 24px rgba(25, 48, 78, 0.06);
+      }
+      * {
+        box-sizing: border-box;
+        font-family: Vazirmatn, "Segoe UI", Tahoma, Arial, sans-serif;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: Vazirmatn, "Segoe UI", Tahoma, Arial, sans-serif;
+        font-size: 15px;
+      }
+      button,
+      input,
+      select,
+      textarea {
+        font: inherit;
+      }
+      button {
+        cursor: pointer;
+      }
+      .app {
+        display: flex;
+        min-height: 100vh;
+      }
+      .sidebar {
+        width: 258px;
+        background: #142b4a;
+        color: #dce7f4;
+        padding: 22px 15px;
+        position: fixed;
+        right: 0;
+        top: 0;
+        bottom: 0;
+        overflow: auto;
+        z-index: 10;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 3px 9px 23px;
+        border-bottom: 1px solid #ffffff20;
+      }
+      .brandmark {
+        width: 42px;
+        height: 42px;
+        border-radius: 13px;
+        background: #fff;
+        color: var(--navy);
+        display: grid;
+        place-items: center;
+        font-weight: 900;
+        font-size: 19px;
+      }
+      .brand b {
+        display: block;
+        color: #fff;
+        font-size: 15px;
+      }
+      .brand small {
+        color: #a9bdd5;
+      }
+      .navlabel {
+        font-size: 10px;
+        color: #8fa8c4;
+        margin: 22px 12px 8px;
+      }
+      .nav button {
+        border: 0;
+        background: transparent;
+        color: #c6d5e6;
+        width: 100%;
+        padding: 11px 12px;
+        border-radius: 9px;
+        text-align: right;
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        margin: 3px 0;
+      }
+      .nav button:hover,
+      .nav button.active {
+        background: #ffffff18;
+        color: #fff;
+      }
+      .nav .ico {
+        width: 20px;
+        text-align: center;
+        font-size: 16px;
+      }
+      .sidefoot {
+        position: absolute;
+        bottom: 18px;
+        right: 15px;
+        left: 15px;
+        border-top: 1px solid #ffffff20;
+        padding: 14px 7px;
+        color: #9fb4cb;
+        font-size: 11px;
+      }
+      .main {
+        margin-right: 258px;
+        width: calc(100% - 258px);
+      }
+      .topbar {
+        height: 72px;
+        background: #fff;
+        border-bottom: 1px solid var(--line);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 30px;
+        position: sticky;
+        top: 0;
+        z-index: 5;
+      }
+      .crumb {
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .topright {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+      }
+      .avatar {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: #e7eff9;
+        color: var(--blue);
+        display: grid;
+        place-items: center;
+        font-weight: 800;
+      }
+      .rolebox {
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        padding: 7px 10px;
+        background: #fff;
+        color: #40546b;
+      }
+      .content {
+        padding: 27px 30px;
+        max-width: 1500px;
+        margin: auto;
+      }
+      .pagehead {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 15px;
+        margin-bottom: 23px;
+      }
+      .pagehead h1 {
+        font-size: 22px;
+        margin: 0 0 7px;
+        color: #172c47;
+      }
+      .pagehead p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .btn {
+        border: 1px solid var(--line);
+        background: #fff;
+        color: #31465f;
+        border-radius: 8px;
+        padding: 9px 14px;
+        font-size: 12px;
+      }
+      .btn.primary {
+        background: var(--blue);
+        color: #fff;
+        border-color: var(--blue);
+      }
+      .btn.soft {
+        background: var(--blue2);
+        color: var(--blue);
+        border-color: #dce9f8;
+      }
+      .btn.danger {
+        color: var(--red);
+        background: var(--redbg);
+        border-color: #f4d6d4;
+      }
+      .btn:active {
+        transform: translateY(1px);
+      }
+      .actions {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .grid {
+        display: grid;
+        gap: 15px;
+      }
+      .stats {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        margin-bottom: 18px;
+      }
+      .card {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 17px;
+        box-shadow: var(--shadow);
+      }
+      .stat {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+      }
+      .stat .label {
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .stat strong {
+        font-size: 25px;
+        display: block;
+        margin: 9px 0 5px;
+        color: #1a3555;
+      }
+      .stat small {
+        color: var(--muted);
+        font-size: 10px;
+      }
+      .staticon {
+        width: 39px;
+        height: 39px;
+        border-radius: 11px;
+        background: var(--blue2);
+        display: grid;
+        place-items: center;
+        color: var(--blue);
+        font-size: 18px;
+      }
+      .sectiongrid {
+        grid-template-columns: 1.45fr 1fr;
+      }
+      .cardhead {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 15px;
+      }
+      .cardhead h3 {
+        font-size: 14px;
+        margin: 0;
+      }
+      .muted {
+        color: var(--muted);
+      }
+      .tiny {
+        font-size: 11px;
+      }
+      .tablewrap {
+        overflow: auto;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        white-space: nowrap;
+      }
+      th {
+        text-align: right;
+        color: #7c8a9b;
+        font-size: 11px;
+        font-weight: 600;
+        background: #fafbfd;
+      }
+      td,
+      th {
+        padding: 12px 10px;
+        border-bottom: 1px solid #edf0f4;
+      }
+      td {
+        font-size: 12px;
+      }
+      tbody tr:last-child td {
+        border-bottom: 0;
+      }
+      tbody tr:hover {
+        background: #fbfcfe;
+      }
+      .status {
+        display: inline-block;
+        padding: 5px 9px;
+        border-radius: 20px;
+        font-size: 10px;
+        font-weight: 700;
+      }
+      .s-green {
+        color: var(--green);
+        background: var(--greenbg);
+      }
+      .s-orange {
+        color: var(--orange);
+        background: var(--orangebg);
+      }
+      .s-red {
+        color: var(--red);
+        background: var(--redbg);
+      }
+      .s-blue {
+        color: var(--blue);
+        background: var(--blue2);
+      }
+      .s-gray {
+        color: #687789;
+        background: #eef1f5;
+      }
+      .progress {
+        height: 7px;
+        background: #edf1f5;
+        border-radius: 10px;
+        overflow: hidden;
+        min-width: 80px;
+      }
+      .progress span {
+        display: block;
+        height: 100%;
+        background: #397bb9;
+        border-radius: 10px;
+      }
+      .activity {
+        display: flex;
+        gap: 11px;
+        padding: 12px 0;
+        border-bottom: 1px solid #edf0f4;
+      }
+      .activity:last-child {
+        border: 0;
+      }
+      .dot {
+        width: 9px;
+        height: 9px;
+        background: #4c8bc7;
+        border-radius: 50%;
+        margin-top: 5px;
+        flex-shrink: 0;
+      }
+      .activity b {
+        font-size: 12px;
+      }
+      .activity p {
+        font-size: 11px;
+        color: var(--muted);
+        margin: 4px 0;
+      }
+      .toolbar {
+        display: flex;
+        gap: 9px;
+        align-items: center;
+        flex-wrap: wrap;
+        margin-bottom: 14px;
+      }
+      .search {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: #fff;
+        padding: 9px 12px;
+        min-width: 230px;
+        outline: none;
+      }
+      .search:focus,
+      input:focus,
+      select:focus,
+      textarea:focus {
+        border-color: #8ab1da;
+        box-shadow: 0 0 0 3px #eaf2fb;
+      }
+      .select {
+        border: 1px solid var(--line);
+        background: #fff;
+        padding: 9px 11px;
+        border-radius: 8px;
+        color: #42566d;
+      }
+      .panel {
+        display: none;
+      }
+      .panel.active {
+        display: block;
+      }
+      .twocol {
+        grid-template-columns: 1.2fr 0.8fr;
+      }
+      .info {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+      }
+      .info div {
+        padding: 12px;
+        background: #f8fafc;
+        border-radius: 9px;
+      }
+      .info small {
+        display: block;
+        color: var(--muted);
+        margin-bottom: 6px;
+      }
+      .info b {
+        font-size: 12px;
+      }
+      .tabs {
+        display: flex;
+        gap: 6px;
+        border-bottom: 1px solid var(--line);
+        margin: 15px 0;
+      }
+      .tabs button {
+        border: 0;
+        background: none;
+        padding: 10px 13px;
+        color: var(--muted);
+        border-bottom: 2px solid transparent;
+      }
+      .tabs button.active {
+        color: var(--blue);
+        border-color: var(--blue);
+        font-weight: 700;
+      }
+      .checkrow {
+        display: grid;
+        grid-template-columns: 1fr 160px 130px;
+        gap: 12px;
+        align-items: center;
+        padding: 13px 5px;
+        border-bottom: 1px solid #edf0f4;
+      }
+      .checkrow:last-child {
+        border: 0;
+      }
+      .checkrow b {
+        font-size: 12px;
+      }
+      .checkrow small {
+        display: block;
+        color: var(--muted);
+        font-size: 10px;
+        margin-top: 4px;
+      }
+      .checkrow select {
+        width: 100%;
+        padding: 7px;
+        border: 1px solid var(--line);
+        border-radius: 7px;
+        background: #fff;
+        font-size: 11px;
+      }
+      .issue {
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        padding: 13px;
+        margin-bottom: 10px;
+      }
+      .issuehead {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .issue p {
+        font-size: 11px;
+        color: var(--muted);
+        line-height: 1.8;
+      }
+      .issuefoot {
+        display: flex;
+        gap: 12px;
+        color: var(--muted);
+        font-size: 10px;
+      }
+      .emptyhint {
+        padding: 30px;
+        text-align: center;
+        color: var(--muted);
+      }
+      .modalback {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: #0d1d30a8;
+        z-index: 30;
+        align-items: center;
+        justify-content: center;
+        padding: 18px;
+      }
+      .modalback.show {
+        display: flex;
+      }
+      .modal {
+        background: #fff;
+        border-radius: 14px;
+        width: min(520px, 100%);
+        padding: 22px;
+        box-shadow: 0 20px 70px #0003;
+      }
+      .modal h3 {
+        margin: 0 0 17px;
+      }
+      .field {
+        margin: 12px 0;
+      }
+      .field label {
+        display: block;
+        font-size: 11px;
+        color: #63748a;
+        margin-bottom: 6px;
+      }
+      .field input,
+      .field select,
+      .field textarea {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: white;
+      }
+      .field textarea {
+        min-height: 80px;
+        resize: vertical;
+      }
+      .modalfoot {
+        display: flex;
+        justify-content: flex-start;
+        gap: 8px;
+        margin-top: 18px;
+      }
+      .notice {
+        padding: 12px 14px;
+        border-radius: 9px;
+        background: #f1f6fc;
+        color: #49637e;
+        font-size: 11px;
+        line-height: 1.8;
+        margin-bottom: 14px;
+      }
+      .clienthero {
+        background: linear-gradient(120deg, #17365b, #28669c);
+        color: white;
+        border-radius: 13px;
+        padding: 23px;
+        margin-bottom: 15px;
+      }
+      .clienthero h2 {
+        margin: 0 0 7px;
+        font-size: 19px;
+      }
+      .clienthero p {
+        margin: 0;
+        color: #d2e2f2;
+        font-size: 11px;
+      }
+      .clientstats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        margin-top: 18px;
+      }
+      .clientstats div {
+        background: #ffffff17;
+        border-radius: 9px;
+        padding: 12px;
+      }
+      .clientstats b {
+        font-size: 20px;
+        display: block;
+      }
+      .clientstats small {
+        font-size: 10px;
+        color: #d2e2f2;
+      }
+      .mobilemenu {
+        display: none;
+      }
+      @media (max-width: 1000px) {
+        .sidebar {
+          width: 220px;
+        }
+        .main {
+          margin-right: 220px;
+          width: calc(100% - 220px);
+        }
+        .stats {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .sectiongrid,
+        .twocol {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (max-width: 700px) {
+        .sidebar {
+          transform: translateX(100%);
+          transition: 0.2s;
+          width: 260px;
+        }
+        .sidebar.open {
+          transform: translateX(0);
+        }
+        .main {
+          margin: 0;
+          width: 100%;
+        }
+        .topbar {
+          padding: 0 15px;
+          height: 62px;
+        }
+        .content {
+          padding: 20px 14px;
+        }
+        .mobilemenu {
+          display: inline-flex;
+        }
+        .pagehead {
+          flex-direction: column;
+        }
+        .stats {
+          gap: 9px;
+        }
+        .stat strong {
+          font-size: 21px;
+        }
+        .info {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .checkrow {
+          grid-template-columns: 1fr 120px;
+        }
+        .checkrow .reviewstate {
+          grid-column: 1/-1;
+        }
+        .rolebox {
+          max-width: 135px;
+          font-size: 10px;
+        }
+        .clientstats {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar" id="sidebar">
+        <div class="brand">
+          <div class="brandmark">م</div>
+          <div><b>معراج آفاق</b><small>مدیریت پروژه‌های انجنیری</small></div>
+        </div>
+        <div class="nav">
+          <div class="navlabel">منوی اصلی</div>
+          <button class="active" data-page="dashboard">
+            <span class="ico">▦</span>داشبورد
+          </button>
+          <button data-page="projects">
+            <span class="ico">▤</span>پروژه‌ها
+          </button>
+          <button data-page="clients"><span class="ico">♙</span>مشتریان</button>
+          <button data-page="documents">
+            <span class="ico">▧</span>اسناد و فایل‌ها
+          </button>
+          <button data-page="checklist">
+            <span class="ico">☑</span>چک‌لیست تخنیکی
+          </button>
+          <button data-page="issues">
+            <span class="ico">⚑</span>بررسی و ایرادات
+          </button>
+          <div class="navlabel">مدیریت شرکت</div>
+          <button data-page="team">
+            <span class="ico">♧</span>کاربران و نقش‌ها
+          </button>
+          <button data-page="finance">
+            <span class="ico">◈</span>قرارداد و پرداخت
+          </button>
+          <button data-page="reports">
+            <span class="ico">▥</span>گزارش‌ها
+          </button>
+          <button data-page="notifications">
+            <span class="ico">♧</span>اعلان‌ها
+          </button>
+          <button data-page="settings">
+            <span class="ico">⚙</span>تنظیمات
+          </button>
+          <div class="navlabel">نمایش دسترسی</div>
+          <button data-page="client">
+            <span class="ico">◎</span>پنل مشتری (نمونه)
+          </button>
+        </div>
+        <!-- <div class="sidefoot">
+          نسخه نمایشی رابط کاربری · ۱۴۰۵<br />اطلاعات این سیستم نمونه است.
+        </div> -->
+      </aside>
+      <main class="main">
+        <header class="topbar">
+          <div style="display: flex; align-items: center; gap: 12px">
+            <button class="btn mobilemenu" id="menuBtn">☰</button>
+            <div>
+              <div style="font-weight: 800">فضای کاری شرکت</div>
+              <div class="crumb" id="crumb">داشبورد / نمای کلی</div>
+            </div>
+          </div>
+          <div class="topright">
+            <select class="rolebox" id="roleSelect" aria-label="نقش نمایشی">
+              <option value="manager">مدیر شرکت</option>
+              <option value="calculator">محاسب ساختمانی</option>
+              <option value="reviewer">ناظر تخنیکی</option>
+              <option value="archive">کارمند آرشیف</option>
+              <option value="client">مشتری</option></select
+            ><span style="font-size: 18px">♧</span>
+            <div class="avatar">م</div>
+          </div>
+        </header>
+        <div class="content">
+          <section class="panel active" id="dashboard">
+            <div class="pagehead">
+              <div>
+                <h1>داشبورد مدیریتی</h1>
+                <p>نمای کلی فعالیت‌ها و وضعیت پروژه‌های انجنیری شرکت</p>
+              </div>
+              <div class="actions">
+                <button class="btn" onclick="notify('گزارش نمونه آماده شد.')">
+                  ↓ دریافت گزارش</button
+                ><button
+                  class="btn primary"
+                  onclick="openModal('projectModal')"
+                >
+                  ＋ پروژه جدید
+                </button>
+              </div>
+            </div>
+            <div class="grid stats">
+              <div class="card stat">
+                <div>
+                  <span class="label">مجموع پروژه‌ها</span><strong>۲۴</strong
+                  ><small>۴ پروژه در این ماه ثبت شده</small>
+                </div>
+                <div class="staticon">▤</div>
+              </div>
+              <div class="card stat">
+                <div>
+                  <span class="label">پروژه‌های فعال</span><strong>۰۶</strong
+                  ><small>در جریان اجرا و بررسی</small>
+                </div>
+                <div class="staticon">◷</div>
+              </div>
+              <div class="card stat">
+                <div>
+                  <span class="label">منتظر بررسی تخنیکی</span
+                  ><strong>۰۳</strong><small>نیازمند اقدام ناظر</small>
+                </div>
+                <div class="staticon">☑</div>
+              </div>
+              <div class="card stat">
+                <div>
+                  <span class="label">مجموعه پرداخت‌نشده</span
+                  ><strong>۸۴۰K</strong><small>افغانی · مانده قراردادها</small>
+                </div>
+                <div class="staticon">؋</div>
+              </div>
+            </div>
+            <div class="grid sectiongrid">
+              <div class="card">
+                <div class="cardhead">
+                  <h3>پروژه‌های اخیر</h3>
+                  <button class="btn soft" onclick="go('projects')">
+                    مشاهده همه
+                  </button>
+                </div>
+                <div class="tablewrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>نام پروژه</th>
+                        <th>مشتری</th>
+                        <th>وضعیت</th>
+                        <th>پیشرفت</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>
+                          <b>ساختمان تجارتی آریا</b><br /><small class="muted"
+                            >PRJ-۱۴۰۵-۰۰۸</small
+                          >
+                        </td>
+                        <td>شرکت ساختمانی آریا</td>
+                        <td><span class="status s-orange">در بررسی</span></td>
+                        <td>
+                          <div
+                            style="display: flex; align-items: center; gap: 8px"
+                          >
+                            ۷۵٪
+                            <div class="progress">
+                              <span style="width: 75%"></span>
+                            </div>
+                          </div>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <b>منزل رهایشی احمدی</b><br /><small class="muted"
+                            >PRJ-۱۴۰۵-۰۰۷</small
+                          >
+                        </td>
+                        <td>حاجی احمدی</td>
+                        <td><span class="status s-blue">در حال طراحی</span></td>
+                        <td>
+                          <div
+                            style="display: flex; align-items: center; gap: 8px"
+                          >
+                            ۴۰٪
+                            <div class="progress">
+                              <span style="width: 40%"></span>
+                            </div>
+                          </div>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <b>مارکیت تجارتی سپهر</b><br /><small class="muted"
+                            >PRJ-۱۴۰۵-۰۰۶</small
+                          >
+                        </td>
+                        <td>گروه سپهر</td>
+                        <td>
+                          <span class="status s-green">تأیید تخنیکی</span>
+                        </td>
+                        <td>
+                          <div
+                            style="display: flex; align-items: center; gap: 8px"
+                          >
+                            ۹۰٪
+                            <div class="progress">
+                              <span style="width: 90%"></span>
+                            </div>
+                          </div>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <b>کلینیک امید</b><br /><small class="muted"
+                            >PRJ-۱۴۰۵-۰۰۵</small
+                          >
+                        </td>
+                        <td>مؤسسه امید</td>
+                        <td><span class="status s-red">نیازمند اصلاح</span></td>
+                        <td>
+                          <div
+                            style="display: flex; align-items: center; gap: 8px"
+                          >
+                            ۶۰٪
+                            <div class="progress">
+                              <span style="width: 60%"></span>
+                            </div>
+                          </div>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <div class="card">
+                <div class="cardhead">
+                  <h3>فعالیت‌های اخیر</h3>
+                  <span class="tiny muted">امروز</span>
+                </div>
+                <div class="activity">
+                  <span class="dot"></span>
+                  <div>
+                    <b>نسخه جدید نقشه بارگذاری شد</b>
+                    <p>ساختمان تجارتی آریا · توسط محاسب</p>
+                    <small class="muted">۱۰ دقیقه پیش</small>
+                  </div>
+                </div>
+                <div class="activity">
+                  <span class="dot" style="background: #d99a3c"></span>
+                  <div>
+                    <b>ایراد تخنیکی ثبت شد</b>
+                    <p>کلینیک امید · اولویت بلند</p>
+                    <small class="muted">۱ ساعت پیش</small>
+                  </div>
+                </div>
+                <div class="activity">
+                  <span class="dot" style="background: #26976d"></span>
+                  <div>
+                    <b>تأیید تخنیکی انجام شد</b>
+                    <p>مارکیت تجارتی سپهر</p>
+                    <small class="muted">امروز، ۰۹:۲۰</small>
+                  </div>
+                </div>
+                <div class="activity">
+                  <span class="dot" style="background: #9b83d2"></span>
+                  <div>
+                    <b>مشتری پیام جدید فرستاد</b>
+                    <p>منزل رهایشی احمدی</p>
+                    <small class="muted">دیروز</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card" style="margin-top: 15px">
+              <div class="cardhead">
+                <h3>کارهای نیازمند اقدام</h3>
+                <span class="status s-orange">۴ مورد باز</span>
+              </div>
+              <div class="grid" style="grid-template-columns: repeat(3, 1fr)">
+                <div>
+                  <b>۳</b>
+                  <p class="tiny muted">چک‌لیست منتظر بررسی</p>
+                </div>
+                <div>
+                  <b>۲</b>
+                  <p class="tiny muted">ایراد نزدیک به موعد</p>
+                </div>
+                <div>
+                  <b>۱</b>
+                  <p class="tiny muted">انتشار منتظر مدیر</p>
+                </div>
+              </div>
+            </div>
+          </section>
+          <section class="panel" id="projects">
+            <div class="pagehead">
+              <div>
+                <h1>مدیریت پروژه‌ها</h1>
+                <p>ثبت، پیگیری و مدیریت پروژه‌های انجنیری</p>
+              </div>
+              <button class="btn primary" onclick="openModal('projectModal')">
+                ＋ ثبت پروژه جدید
+              </button>
+            </div>
+            <div class="toolbar">
+              <input
+                class="search"
+                id="projectSearch"
+                placeholder="جستجو بر اساس نام یا کود پروژه..."
+              /><select class="select" id="projectFilter">
+                <option value="">همه وضعیت‌ها</option>
+                <option>در حال طراحی</option>
+                <option>در بررسی</option>
+                <option>نیازمند اصلاح</option>
+                <option>تأیید تخنیکی</option></select
+              ><button class="btn" onclick="notify('فیلترها پاک شد.')">
+                پاک‌سازی فیلتر
+              </button>
+            </div>
+            <div class="card tablewrap">
+              <table id="projectTable">
+                <thead>
+                  <tr>
+                    <th>کود پروژه</th>
+                    <th>نام پروژه</th>
+                    <th>مشتری</th>
+                    <th>نوع پروژه</th>
+                    <th>مسئول</th>
+                    <th>وضعیت</th>
+                    <th>پیشرفت</th>
+                    <th>عملیات</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>PRJ-۰۰۸</td>
+                    <td><b>ساختمان تجارتی آریا</b></td>
+                    <td>شرکت ساختمانی آریا</td>
+                    <td>تجارتی</td>
+                    <td>احمد نوری</td>
+                    <td><span class="status s-orange">در بررسی</span></td>
+                    <td>۷۵٪</td>
+                    <td>
+                      <button class="btn soft" onclick="go('projectDetail')">
+                        جزئیات
+                      </button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>PRJ-۰۰۷</td>
+                    <td><b>منزل رهایشی احمدی</b></td>
+                    <td>حاجی احمدی</td>
+                    <td>رهایشی</td>
+                    <td>فرید رحمانی</td>
+                    <td><span class="status s-blue">در حال طراحی</span></td>
+                    <td>۴۰٪</td>
+                    <td>
+                      <button class="btn soft" onclick="go('projectDetail')">
+                        جزئیات
+                      </button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>PRJ-۰۰۶</td>
+                    <td><b>مارکیت تجارتی سپهر</b></td>
+                    <td>گروه سپهر</td>
+                    <td>تجارتی</td>
+                    <td>احمد نوری</td>
+                    <td><span class="status s-green">تأیید تخنیکی</span></td>
+                    <td>۹۰٪</td>
+                    <td>
+                      <button class="btn soft" onclick="go('projectDetail')">
+                        جزئیات
+                      </button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>PRJ-۰۰۵</td>
+                    <td><b>کلینیک امید</b></td>
+                    <td>مؤسسه امید</td>
+                    <td>عام‌المنفعه</td>
+                    <td>فرید رحمانی</td>
+                    <td><span class="status s-red">نیازمند اصلاح</span></td>
+                    <td>۶۰٪</td>
+                    <td>
+                      <button class="btn soft" onclick="go('projectDetail')">
+                        جزئیات
+                      </button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+          <section class="panel" id="projectDetail">
+            <div class="pagehead">
+              <div>
+                <div class="crumb">پروژه‌ها / PRJ-۱۴۰۵-۰۰۸</div>
+                <h1>ساختمان تجارتی آریا</h1>
+                <p>پروژه تجارتی · هرات، ناحیه اول · ایجاد شده در ۱۴۰۵/۰۷/۱۲</p>
+              </div>
+              <div class="actions">
+                <button class="btn" onclick="go('projects')">بازگشت</button
+                ><button
+                  class="btn primary"
+                  onclick="notify('حالت ویرایش نمایشی است.')"
+                >
+                  ویرایش پروژه
+                </button>
+              </div>
+            </div>
+            <div class="card">
+              <div class="cardhead">
+                <h3>خلاصه پروژه</h3>
+                <span class="status s-orange">در بررسی تخنیکی</span>
+              </div>
+              <div class="info">
+                <div><small>کود پروژه</small><b>PRJ-۱۴۰۵-۰۰۸</b></div>
+                <div><small>مشتری</small><b>شرکت ساختمانی آریا</b></div>
+                <div><small>نوع ساختمان</small><b>تجارتی، ۵ طبقه</b></div>
+                <div><small>محل پروژه</small><b>هرات، ناحیه اول</b></div>
+                <div><small>محاسب</small><b>احمد نوری</b></div>
+                <div><small>ناظر تخنیکی</small><b>فرید رحمانی</b></div>
+              </div>
+              <div style="margin-top: 17px">
+                <div
+                  style="
+                    display: flex;
+                    justify-content: space-between;
+                    margin-bottom: 7px;
+                  "
+                >
+                  <b class="tiny">پیشرفت کلی پروژه</b><b class="tiny">۷۵٪</b>
+                </div>
+                <div class="progress" style="height: 10px">
+                  <span style="width: 75%"></span>
+                </div>
+              </div>
+            </div>
+            <div class="tabs">
+              <button class="active" data-tab="overview">مراحل کار</button
+              ><button data-tab="teamtab">تیم پروژه</button
+              ><button data-tab="locationtab">موقعیت</button>
+            </div>
+            <div class="card tabcontent" id="overview">
+              <div class="activity">
+                <span class="dot"></span>
+                <div>
+                  <b>ثبت پروژه و تعیین تیم</b>
+                  <p>تکمیل شده · ۱۴۰۵/۰۷/۱۲</p>
+                </div>
+              </div>
+              <div class="activity">
+                <span class="dot"></span>
+                <div>
+                  <b>بارگذاری اسناد اولیه</b>
+                  <p>تکمیل شده · ۱۴۰۵/۰۷/۱۵</p>
+                </div>
+              </div>
+              <div class="activity">
+                <span class="dot" style="background: #d99a3c"></span>
+                <div>
+                  <b>تکمیل چک‌لیست و بررسی تخنیکی</b>
+                  <p>در جریان · ۳ مورد نیازمند بررسی</p>
+                </div>
+              </div>
+              <div class="activity">
+                <span class="dot" style="background: #ccd4dd"></span>
+                <div>
+                  <b>تأیید نهایی مدیر و انتشار برای مشتری</b>
+                  <p>در انتظار تکمیل بررسی تخنیکی</p>
+                </div>
+              </div>
+            </div>
+            <div class="card tabcontent" id="teamtab" style="display: none">
+              <div class="info">
+                <div><small>مدیر پروژه</small><b>مدیر شرکت</b></div>
+                <div><small>محاسب</small><b>احمد نوری</b></div>
+                <div><small>ناظر</small><b>فرید رحمانی</b></div>
+              </div>
+            </div>
+            <div class="card tabcontent" id="locationtab" style="display: none">
+              <div class="notice">
+                موقعیت نمونه پروژه: هرات، ناحیه اول. در نسخه واقعی، نقشه و
+                مختصات GPS ثبت می‌شود.
+              </div>
+              <div
+                style="
+                  height: 170px;
+                  border-radius: 10px;
+                  background: repeating-linear-gradient(
+                    45deg,
+                    #eaf0f5,
+                    #eaf0f5 10px,
+                    #f4f7fa 10px,
+                    #f4f7fa 20px
+                  );
+                  display: grid;
+                  place-items: center;
+                  color: #6c8198;
+                "
+              >
+                ◎ موقعیت پروژه روی نقشه
+              </div>
+            </div>
+          </section>
+          <section class="panel" id="clients">
+            <div class="pagehead">
+              <div>
+                <h1>مدیریت مشتریان</h1>
+                <p>اطلاعات مشتریان و ارتباط آن‌ها با پروژه‌ها</p>
+              </div>
+              <button class="btn primary" onclick="openModal('clientModal')">
+                ＋ مشتری جدید
+              </button>
+            </div>
+            <div class="toolbar">
+              <input class="search" placeholder="جستجوی نام یا شماره تماس..." />
+            </div>
+            <div class="card tablewrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>نام مشتری</th>
+                    <th>نوع</th>
+                    <th>شماره تماس</th>
+                    <th>پروژه‌ها</th>
+                    <th>وضعیت</th>
+                    <th>عملیات</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><b>شرکت ساختمانی آریا</b></td>
+                    <td>شرکت</td>
+                    <td>۰۷۹۹ ۱۲۳ ۴۵۶</td>
+                    <td>۲</td>
+                    <td><span class="status s-green">فعال</span></td>
+                    <td>
+                      <button
+                        class="btn soft"
+                        onclick="notify('نمایش پروفایل نمونه مشتری')"
+                      >
+                        پروفایل
+                      </button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><b>حاجی احمدی</b></td>
+                    <td>شخص</td>
+                    <td>۰۷۸۸ ۲۲۲ ۳۳۳</td>
+                    <td>۱</td>
+                    <td><span class="status s-green">فعال</span></td>
+                    <td><button class="btn soft">پروفایل</button></td>
+                  </tr>
+                  <tr>
+                    <td><b>گروه سپهر</b></td>
+                    <td>شرکت</td>
+                    <td>۰۷۷۷ ۳۳۳ ۴۴۴</td>
+                    <td>۱</td>
+                    <td><span class="status s-green">فعال</span></td>
+                    <td><button class="btn soft">پروفایل</button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+          <section class="panel" id="documents">
+            <div class="pagehead">
+              <div>
+                <h1>اسناد و فایل‌ها</h1>
+                <p>مدیریت اسناد انجنیری، دسته‌بندی و تاریخچه نسخه‌ها</p>
+              </div>
+              <button
+                class="btn primary"
+                onclick="document.getElementById('fileInput').click()"
+              >
+                ↑ بارگذاری سند</button
+              ><input
+                type="file"
+                id="fileInput"
+                hidden
+                multiple
+                onchange="
+                  notify(
+                    this.files.length +
+                      ' فایل برای نمایش انتخاب شد؛ ذخیره‌سازی واقعی فعال نیست.',
+                  )
+                "
+              />
+            </div>
+            <div class="notice">
+              هر سند می‌تواند چند نسخه داشته باشد. نسخه‌های قبلی حذف نمی‌شوند و
+              تاریخچه آن‌ها حفظ می‌گردد.
+            </div>
+            <div class="toolbar">
+              <select class="select">
+                <option>همه پروژه‌ها</option>
+                <option>ساختمان تجارتی آریا</option>
+                <option>کلینیک امید</option></select
+              ><select class="select">
+                <option>همه نوع اسناد</option>
+                <option>نقشه PDF</option>
+                <option>مدل ETABS</option>
+                <option>محاسبات</option></select
+              ><input class="search" placeholder="جستجوی سند..." />
+            </div>
+            <div class="card tablewrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>نام فایل</th>
+                    <th>پروژه</th>
+                    <th>نوع سند</th>
+                    <th>نسخه</th>
+                    <th>بارگذاری‌کننده</th>
+                    <th>تاریخ</th>
+                    <th>دسترسی مشتری</th>
+                    <th>عملیات</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><b>Structural-Model.edb</b></td>
+                    <td>ساختمان آریا</td>
+                    <td>مدل ETABS</td>
+                    <td>v3</td>
+                    <td>احمد نوری</td>
+                    <td>۱۴۰۵/۰۹/۱۸</td>
+                    <td><span class="status s-gray">داخلی</span></td>
+                    <td>
+                      <button
+                        class="btn soft"
+                        onclick="notify('نسخه‌ها: v1، v2، v3')"
+                      >
+                        نسخه‌ها
+                      </button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><b>Foundation-Plan.pdf</b></td>
+                    <td>ساختمان آریا</td>
+                    <td>نقشه PDF</td>
+                    <td>v2</td>
+                    <td>احمد نوری</td>
+                    <td>۱۴۰۵/۰۹/۱۷</td>
+                    <td><span class="status s-green">منتشرشده</span></td>
+                    <td>
+                      <button
+                        class="btn soft"
+                        onclick="notify('پیش‌نمایش نمایشی سند')"
+                      >
+                        پیش‌نمایش
+                      </button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><b>Calculation-Report.xlsx</b></td>
+                    <td>کلینیک امید</td>
+                    <td>محاسبات</td>
+                    <td>v1</td>
+                    <td>فرید رحمانی</td>
+                    <td>۱۴۰۵/۰۹/۱۴</td>
+                    <td><span class="status s-gray">داخلی</span></td>
+                    <td><button class="btn soft">نسخه‌ها</button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+          <section class="panel" id="checklist">
+            <div class="pagehead">
+              <div>
+                <h1>چک‌لیست تخنیکی</h1>
+                <p>پاسخ محاسب و تصمیم مستقل ناظر برای موارد بررسی</p>
+              </div>
+              <div class="actions">
+                <select class="select">
+                  <option>ساختمان تجارتی آریا</option>
+                  <option>کلینیک امید</option></select
+                ><button
+                  class="btn"
+                  onclick="notify('پاسخ‌های نمونه ذخیره شد.')"
+                >
+                  ذخیره پیش‌نویس
+                </button>
+              </div>
+            </div>
+            <div class="notice">
+              <b>تفکیک مسئولیت:</b> محاسب وضعیت تکمیل را ثبت می‌کند؛ ناظر تخنیکی
+              جداگانه نتیجه بررسی را مشخص می‌سازد. تأیید نهایی مدیر مرحله دیگری
+              است.
+            </div>
+            <div class="card">
+              <div class="cardhead">
+                <h3>چک‌لیست طراحی سازه · دور بررسی ۲</h3>
+                <span class="status s-orange">در جریان بررسی</span>
+              </div>
+              <div class="checkrow">
+                <div>
+                  <b>۱. اطلاعات عمومی و مشخصات ساختمان</b
+                  ><small>بررسی مشخصات، تعداد طبقات و کاربری</small>
+                </div>
+                <select>
+                  <option>تکمیل شده</option>
+                  <option>در حال تکمیل</option>
+                  <option>نامربوط</option>
+                  <option>ناقص</option>
+                  <option>نیازمند وضاحت</option>
+                </select>
+                <div class="reviewstate">
+                  <span class="status s-green">قابل قبول</span>
+                </div>
+              </div>
+              <div class="checkrow">
+                <div>
+                  <b>۲. سیستم باربر و فرضیات طراحی</b
+                  ><small>تشریح سیستم سازه‌ای و فرضیات</small>
+                </div>
+                <select>
+                  <option>تکمیل شده</option>
+                  <option>در حال تکمیل</option>
+                  <option>نامربوط</option>
+                  <option>ناقص</option>
+                </select>
+                <div class="reviewstate">
+                  <select>
+                    <option>در انتظار بررسی</option>
+                    <option>قابل قبول</option>
+                    <option>غیرقابل قبول</option>
+                    <option>نیازمند وضاحت</option>
+                  </select>
+                </div>
+              </div>
+              <div class="checkrow">
+                <div>
+                  <b>۳. بارگذاری و ترکیب بارها</b
+                  ><small>ثبت و بررسی بارهای وارد بر سازه</small>
+                </div>
+                <select>
+                  <option>نیازمند وضاحت</option>
+                  <option>تکمیل شده</option>
+                  <option>در حال تکمیل</option>
+                  <option>نامربوط</option>
+                </select>
+                <div class="reviewstate">
+                  <span class="status s-orange">نیازمند وضاحت</span>
+                </div>
+              </div>
+              <div class="checkrow">
+                <div>
+                  <b>۴. طراحی فونداسیون</b
+                  ><small>کنترول نقشه و محاسبات فونداسیون</small>
+                </div>
+                <select>
+                  <option>تکمیل شده</option>
+                  <option>در حال تکمیل</option>
+                  <option>نامربوط</option>
+                </select>
+                <div class="reviewstate">
+                  <select>
+                    <option>در انتظار بررسی</option>
+                    <option>قابل قبول</option>
+                    <option>غیرقابل قبول</option>
+                  </select>
+                </div>
+              </div>
+              <div class="checkrow">
+                <div>
+                  <b>۵. نقشه‌های اجرایی</b
+                  ><small>هماهنگی نقشه‌ها و جزئیات اجرایی</small>
+                </div>
+                <select>
+                  <option>ناقص</option>
+                  <option>تکمیل شده</option>
+                  <option>در حال تکمیل</option>
+                </select>
+                <div class="reviewstate">
+                  <span class="status s-red">غیرقابل قبول</span>
+                </div>
+              </div>
+              <div
+                style="
+                  display: flex;
+                  justify-content: space-between;
+                  align-items: center;
+                  margin-top: 17px;
+                "
+              >
+                <small class="muted">۵ مورد نمونه از قالب چک‌لیست</small
+                ><button
+                  class="btn primary"
+                  onclick="
+                    notify(
+                      'ارسال نمایشی انجام شد؛ در سیستم واقعی دور بررسی جدید ثبت می‌شود.',
+                    )
+                  "
+                >
+                  ارسال برای بررسی
+                </button>
+              </div>
+            </div>
+          </section>
+          <section class="panel" id="issues">
+            <div class="pagehead">
+              <div>
+                <h1>بررسی تخنیکی و ایرادات</h1>
+                <p>ثبت یافته‌ها، تعیین مسئول، اولویت و پیگیری اصلاحات</p>
+              </div>
+              <button class="btn primary" onclick="openModal('issueModal')">
+                ＋ ثبت ایراد جدید
+              </button>
+            </div>
+            <div class="grid stats">
+              <div class="card stat">
+                <div>
+                  <span class="label">ایرادات باز</span><strong>۰۵</strong
+                  ><small>در تمام پروژه‌ها</small>
+                </div>
+                <div class="staticon">⚑</div>
+              </div>
+              <div class="card stat">
+                <div>
+                  <span class="label">اولویت بلند</span><strong>۰۲</strong
+                  ><small>نیازمند اقدام فوری</small>
+                </div>
+                <div class="staticon">↑</div>
+              </div>
+              <div class="card stat">
+                <div>
+                  <span class="label">در انتظار اصلاح</span><strong>۰۳</strong
+                  ><small>مسئول: محاسب</small>
+                </div>
+                <div class="staticon">◷</div>
+              </div>
+              <div class="card stat">
+                <div>
+                  <span class="label">حل‌شده</span><strong>۱۲</strong
+                  ><small>در دورهای قبلی</small>
+                </div>
+                <div class="staticon">✓</div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="cardhead">
+                <h3>فهرست ایرادات</h3>
+                <select class="select">
+                  <option>همه وضعیت‌ها</option>
+                  <option>باز</option>
+                  <option>در حال اصلاح</option>
+                  <option>حل‌شده</option>
+                </select>
+              </div>
+              <div class="issue">
+                <div class="issuehead">
+                  <b>عدم وضاحت در ترکیب بار زلزله</b
+                  ><span class="status s-red">اولویت بلند</span>
+                </div>
+                <p>
+                  لطفاً منبع و ترکیب بارهای مورد استفاده در مدل محاسباتی را واضح
+                  سازید و نسخه اصلاح‌شده را ارسال کنید.
+                </p>
+                <div class="issuefoot">
+                  <span>پروژه: ساختمان آریا</span><span>مسئول: احمد نوری</span
+                  ><span>موعد: ۱۴۰۵/۱۰/۰۵</span
+                  ><span class="status s-orange">در انتظار اصلاح</span>
+                </div>
+              </div>
+              <div class="issue">
+                <div class="issuehead">
+                  <b>جزئیات آرماتورگذاری فونداسیون</b
+                  ><span class="status s-orange">اولویت متوسط</span>
+                </div>
+                <p>
+                  در نقشه ارسالی، جزئیات اتصال و فاصله آرماتورها نیازمند وضاحت
+                  است.
+                </p>
+                <div class="issuefoot">
+                  <span>پروژه: کلینیک امید</span><span>مسئول: فرید رحمانی</span
+                  ><span>موعد: ۱۴۰۵/۱۰/۰۸</span
+                  ><span class="status s-blue">باز</span>
+                </div>
+              </div>
+              <div class="issue">
+                <div class="issuehead">
+                  <b>ناهماهنگی عنوان نقشه‌ها</b
+                  ><span class="status s-gray">اولویت پایین</span>
+                </div>
+                <p>عنوان و شماره نقشه‌ها با فهرست اسناد مطابقت داده شود.</p>
+                <div class="issuefoot">
+                  <span>پروژه: منزل احمدی</span><span>مسئول: احمد نوری</span
+                  ><span>موعد: ۱۴۰۵/۱۰/۱۰</span
+                  ><span class="status s-green">حل‌شده</span>
+                </div>
+              </div>
+            </div>
+          </section>
+          <section class="panel" id="team">
+            <div class="pagehead">
+              <div>
+                <h1>کاربران و نقش‌ها</h1>
+                <p>مدیریت اعضای شرکت و سطح دسترسی هر نقش</p>
+              </div>
+              <button class="btn primary" onclick="openModal('userModal')">
+                ＋ افزودن کاربر
+              </button>
+            </div>
+            <div class="notice">
+              سطح دسترسی در سیستم واقعی باید در Backend و API نیز کنترول شود؛
+              پنهان‌کردن دکمه‌ها در رابط کاربری به‌تنهایی کافی نیست.
+            </div>
+            <div class="card tablewrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>نام کاربر</th>
+                    <th>ایمیل</th>
+                    <th>نقش</th>
+                    <th>پروژه‌های تخصیص‌شده</th>
+                    <th>وضعیت</th>
+                    <th>عملیات</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><b>مدیر شرکت</b></td>
+                    <td>manager@example.com</td>
+                    <td>مدیر شرکت</td>
+                    <td>همه پروژه‌ها</td>
+                    <td><span class="status s-green">فعال</span></td>
+                    <td><button class="btn soft">ویرایش</button></td>
+                  </tr>
+                  <tr>
+                    <td><b>احمد نوری</b></td>
+                    <td>ahmad@example.com</td>
+                    <td>محاسب ساختمانی</td>
+                    <td>۳ پروژه</td>
+                    <td><span class="status s-green">فعال</span></td>
+                    <td><button class="btn soft">ویرایش</button></td>
+                  </tr>
+                  <tr>
+                    <td><b>فرید رحمانی</b></td>
+                    <td>farid@example.com</td>
+                    <td>ناظر تخنیکی</td>
+                    <td>۴ پروژه</td>
+                    <td><span class="status s-green">فعال</span></td>
+                    <td><button class="btn soft">ویرایش</button></td>
+                  </tr>
+                  <tr>
+                    <td><b>مریم صادقی</b></td>
+                    <td>archive@example.com</td>
+                    <td>کارمند آرشیف</td>
+                    <td>همه اسناد</td>
+                    <td><span class="status s-green">فعال</span></td>
+                    <td><button class="btn soft">ویرایش</button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+          <section class="panel" id="finance">
+            <div class="pagehead">
+              <div>
+                <h1>قرارداد و پرداخت‌ها</h1>
+                <p>پیگیری ساده مبلغ قرارداد، پرداخت‌ها و مانده حساب</p>
+              </div>
+              <button class="btn primary" onclick="openModal('paymentModal')">
+                ＋ ثبت پرداخت
+              </button>
+            </div>
+            <div class="grid stats">
+              <div class="card stat">
+                <div>
+                  <span class="label">مجموع قراردادها</span><strong>۲.۴M</strong
+                  ><small>افغانی</small>
+                </div>
+                <div class="staticon">؋</div>
+              </div>
+              <div class="card stat">
+                <div>
+                  <span class="label">مجموع دریافت‌شده</span
+                  ><strong>۱.۵۶M</strong><small>افغانی</small>
+                </div>
+                <div class="staticon">✓</div>
+              </div>
+              <div class="card stat">
+                <div>
+                  <span class="label">مانده قابل دریافت</span
+                  ><strong>۸۴۰K</strong><small>افغانی</small>
+                </div>
+                <div class="staticon">◷</div>
+              </div>
+              <div class="card stat">
+                <div>
+                  <span class="label">پرداخت‌های معوق</span><strong>۲</strong
+                  ><small>قرارداد</small>
+                </div>
+                <div class="staticon">!</div>
+              </div>
+            </div>
+            <div class="card tablewrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>پروژه</th>
+                    <th>مشتری</th>
+                    <th>مبلغ قرارداد</th>
+                    <th>پرداخت‌شده</th>
+                    <th>مانده</th>
+                    <th>موعد بعدی</th>
+                    <th>وضعیت</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>ساختمان آریا</td>
+                    <td>شرکت آریا</td>
+                    <td>۱,۲۰۰,۰۰۰</td>
+                    <td>۸۰۰,۰۰۰</td>
+                    <td>۴۰۰,۰۰۰</td>
+                    <td>۱۴۰۵/۱۰/۱۵</td>
+                    <td><span class="status s-orange">در انتظار</span></td>
+                  </tr>
+                  <tr>
+                    <td>منزل احمدی</td>
+                    <td>حاجی احمدی</td>
+                    <td>۴۰۰,۰۰۰</td>
+                    <td>۲۰۰,۰۰۰</td>
+                    <td>۲۰۰,۰۰۰</td>
+                    <td>۱۴۰۵/۱۰/۰۵</td>
+                    <td><span class="status s-red">معوق</span></td>
+                  </tr>
+                  <tr>
+                    <td>مارکیت سپهر</td>
+                    <td>گروه سپهر</td>
+                    <td>۸۰۰,۰۰۰</td>
+                    <td>۵۶۰,۰۰۰</td>
+                    <td>۲۴۰,۰۰۰</td>
+                    <td>۱۴۰۵/۱۰/۲۰</td>
+                    <td><span class="status s-green">به‌روز</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+          <section class="panel" id="reports">
+            <div class="pagehead">
+              <div>
+                <h1>گزارش‌ها و آمار</h1>
+                <p>شاخص‌های مدیریتی و گزارش‌های وضعیت پروژه‌ها</p>
+              </div>
+              <button
+                class="btn primary"
+                onclick="notify('گزارش PDF در نسخه نمایشی تولید نمی‌شود.')"
+              >
+                ↓ صدور گزارش PDF
+              </button>
+            </div>
+            <div class="grid twocol">
+              <div class="card">
+                <div class="cardhead">
+                  <h3>وضعیت پروژه‌ها</h3>
+                  <span class="tiny muted">نمونه آماری</span>
+                </div>
+                <div style="display: grid; gap: 15px">
+                  <div>
+                    <div style="display: flex; justify-content: space-between">
+                      <span>در حال اجرا</span><b>۶ پروژه</b>
+                    </div>
+                    <div class="progress"><span style="width: 70%"></span></div>
+                  </div>
+                  <div>
+                    <div style="display: flex; justify-content: space-between">
+                      <span>تکمیل‌شده</span><b>۱۲ پروژه</b>
+                    </div>
+                    <div class="progress">
+                      <span style="width: 88%; background: #23966c"></span>
+                    </div>
+                  </div>
+                  <div>
+                    <div style="display: flex; justify-content: space-between">
+                      <span>در انتظار بررسی</span><b>۳ پروژه</b>
+                    </div>
+                    <div class="progress">
+                      <span style="width: 38%; background: #d79a42"></span>
+                    </div>
+                  </div>
+                  <div>
+                    <div style="display: flex; justify-content: space-between">
+                      <span>نیازمند اصلاح</span><b>۳ پروژه</b>
+                    </div>
+                    <div class="progress">
+                      <span style="width: 35%; background: #c95c59"></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="card">
+                <div class="cardhead"><h3>شاخص‌های عملکرد</h3></div>
+                <div class="info" style="grid-template-columns: 1fr 1fr">
+                  <div><small>میانگین دور بررسی</small><b>۲.۴ دور</b></div>
+                  <div><small>میانگین زمان بررسی</small><b>۳.۵ روز</b></div>
+                  <div><small>ایرادات حل‌شده</small><b>۸۰٪</b></div>
+                  <div><small>پروژه‌های فعال</small><b>۶ پروژه</b></div>
+                </div>
+              </div>
+            </div>
+          </section>
+          <section class="panel" id="notifications">
+            <div class="pagehead">
+              <div>
+                <h1>اعلان‌ها و پیام‌ها</h1>
+                <p>پیگیری رویدادها و مکاتبات مرتبط با پروژه‌ها</p>
+              </div>
+              <button
+                class="btn"
+                onclick="notify('همه اعلان‌ها خوانده‌شده علامت‌گذاری شدند.')"
+              >
+                علامت‌گذاری همه به‌عنوان خوانده‌شده
+              </button>
+            </div>
+            <div class="card">
+              <div class="activity">
+                <span class="dot"></span>
+                <div>
+                  <b>سند جدید در پروژه ساختمان آریا</b>
+                  <p>احمد نوری نسخه سوم مدل سازه را بارگذاری کرد.</p>
+                  <small class="muted">امروز · ۱۰:۱۵</small>
+                </div>
+              </div>
+              <div class="activity">
+                <span class="dot" style="background: #d99a3c"></span>
+                <div>
+                  <b>ایراد جدید برای اصلاح ارسال شد</b>
+                  <p>ناظر تخنیکی یک مورد را به محاسب ارجاع داد.</p>
+                  <small class="muted">امروز · ۰۹:۴۰</small>
+                </div>
+              </div>
+              <div class="activity">
+                <span class="dot" style="background: #27966c"></span>
+                <div>
+                  <b>تأیید تخنیکی پروژه سپهر</b>
+                  <p>پروژه برای تصمیم انتشار مدیر آماده است.</p>
+                  <small class="muted">دیروز · ۱۶:۲۰</small>
+                </div>
+              </div>
+              <div class="activity">
+                <span class="dot" style="background: #9b83d2"></span>
+                <div>
+                  <b>پیام مشتری</b>
+                  <p>مشتری پروژه منزل احمدی پرسشی ارسال کرده است.</p>
+                  <small class="muted">دیروز · ۱۱:۰۰</small>
+                </div>
+              </div>
+            </div>
+          </section>
+          <section class="panel" id="settings">
+            <div class="pagehead">
+              <div>
+                <h1>تنظیمات شرکت</h1>
+                <p>مشخصات عمومی و تنظیمات نمایشی سیستم</p>
+              </div>
+              <button
+                class="btn primary"
+                onclick="notify('تنظیمات نمونه ذخیره شد.')"
+              >
+                ذخیره تغییرات
+              </button>
+            </div>
+            <div class="card">
+              <div class="field">
+                <label>نام شرکت</label><input value="شرکت انجنیری معراج آفاق" />
+              </div>
+              <div class="grid twocol">
+                <div class="field">
+                  <label>زبان پیش‌فرض</label
+                  ><select>
+                    <option>فارسی</option>
+                    <option>English (آینده)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>تقویم</label
+                  ><select>
+                    <option>هجری شمسی</option>
+                    <option>میلادی</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <label>نشانی شرکت</label><input value="هرات، افغانستان" />
+              </div>
+              <div class="field">
+                <label>توضیحات</label
+                ><textarea>
+سامانه مدیریت پروژه‌ها، بررسی تخنیکی و ارتباط با مشتریان.</textarea
+                >
+              </div>
+            </div>
+          </section>
+          <section class="panel" id="client">
+            <div class="pagehead">
+              <div>
+                <h1>پنل مشتری</h1>
+                <p>نمای محدود مشتری؛ فقط اطلاعات و اسناد منتشرشده</p>
+              </div>
+              <span class="status s-blue">نمایش نقش مشتری</span>
+            </div>
+            <div class="clienthero">
+              <div class="tiny" style="color: #c9dbee">
+                خوش آمدید، شرکت ساختمانی آریا
+              </div>
+              <h2>پروژه ساختمان تجارتی آریا</h2>
+              <p>هرات، ناحیه اول · کود PRJ-۱۴۰۵-۰۰۸</p>
+              <div class="clientstats">
+                <div><b>۷۵٪</b><small>پیشرفت پروژه</small></div>
+                <div><b>در بررسی</b><small>وضعیت فعلی</small></div>
+                <div><b>۲</b><small>سند منتشرشده</small></div>
+              </div>
+            </div>
+            <div class="grid twocol">
+              <div class="card">
+                <div class="cardhead"><h3>اسناد قابل مشاهده</h3></div>
+                <div class="activity">
+                  <span class="dot"></span>
+                  <div>
+                    <b>Foundation-Plan.pdf</b>
+                    <p>نقشه فونداسیون · نسخه منتشرشده ۲</p>
+                    <button
+                      class="btn soft"
+                      onclick="notify('پیش‌نمایش سند نمونه')"
+                    >
+                      مشاهده سند
+                    </button>
+                  </div>
+                </div>
+                <div class="activity">
+                  <span class="dot"></span>
+                  <div>
+                    <b>Project-Progress.pdf</b>
+                    <p>گزارش پیشرفت پروژه · ۱۴۰۵/۰۹/۱۵</p>
+                    <button
+                      class="btn soft"
+                      onclick="notify('پیش‌نمایش گزارش نمونه')"
+                    >
+                      مشاهده گزارش
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div class="card">
+                <div class="cardhead"><h3>وضعیت قرارداد</h3></div>
+                <div class="info" style="grid-template-columns: 1fr 1fr">
+                  <div><small>مبلغ قرارداد</small><b>۱,۲۰۰,۰۰۰ افغانی</b></div>
+                  <div><small>پرداخت‌شده</small><b>۸۰۰,۰۰۰ افغانی</b></div>
+                  <div><small>مانده</small><b>۴۰۰,۰۰۰ افغانی</b></div>
+                  <div><small>پرداخت بعدی</small><b>۱۴۰۵/۱۰/۱۵</b></div>
+                </div>
+                <div class="field">
+                  <label>ارسال پیام به شرکت</label
+                  ><textarea
+                    id="clientMessage"
+                    placeholder="پیام یا پرسش خود را بنویسید..."
+                  ></textarea
+                  ><button
+                    class="btn primary"
+                    style="margin-top: 8px"
+                    onclick="sendClientMessage()"
+                  >
+                    ارسال پیام
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="notice" style="margin-top: 15px">
+              در پنل واقعی، مشتری به اسناد داخلی، نسخه‌های قبلی، یادداشت‌های
+              داخلی و پروژه‌های دیگر مشتریان دسترسی نخواهد داشت.
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+    <div class="modalback" id="projectModal">
+      <div class="modal">
+        <h3>ثبت پروژه جدید</h3>
+        <div class="field">
+          <label>نام پروژه</label
+          ><input id="newProjectName" placeholder="مثلاً ساختمان رهایشی نوین" />
+        </div>
+        <div class="field">
+          <label>نام مشتری</label><input placeholder="نام شخص یا شرکت" />
+        </div>
+        <div class="grid twocol">
+          <div class="field">
+            <label>نوع پروژه</label
+            ><select>
+              <option>رهایشی</option>
+              <option>تجارتی</option>
+              <option>عام‌المنفعه</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>تعداد طبقات</label
+            ><input type="number" placeholder="مثلاً ۴" />
+          </div>
+        </div>
+        <div class="field">
+          <label>محل پروژه</label><input placeholder="ولایت، ناحیه، آدرس" />
+        </div>
+        <div class="modalfoot">
+          <button class="btn primary" onclick="addProject()">ثبت نمایشی</button
+          ><button class="btn" onclick="closeModals()">انصراف</button>
+        </div>
+      </div>
+    </div>
+    <div class="modalback" id="clientModal">
+      <div class="modal">
+        <h3>ثبت مشتری جدید</h3>
+        <div class="field">
+          <label>نام مشتری</label><input placeholder="نام کامل یا نام شرکت" />
+        </div>
+        <div class="field">
+          <label>شماره تماس</label><input placeholder="شماره تماس" />
+        </div>
+        <div class="field">
+          <label>ایمیل</label><input placeholder="example@email.com" />
+        </div>
+        <div class="modalfoot">
+          <button
+            class="btn primary"
+            onclick="
+              closeModals();
+              notify('مشتری نمونه ثبت شد؛ داده ذخیره دائمی نیست.');
+            "
+          >
+            ثبت نمایشی</button
+          ><button class="btn" onclick="closeModals()">انصراف</button>
+        </div>
+      </div>
+    </div>
+    <div class="modalback" id="issueModal">
+      <div class="modal">
+        <h3>ثبت ایراد تخنیکی</h3>
+        <div class="field">
+          <label>عنوان ایراد</label><input placeholder="عنوان واضح ایراد" />
+        </div>
+        <div class="field">
+          <label>شرح یافته</label
+          ><textarea placeholder="شرح موضوع و اقدام مورد انتظار"></textarea>
+        </div>
+        <div class="grid twocol">
+          <div class="field">
+            <label>اولویت</label
+            ><select>
+              <option>بلند</option>
+              <option>متوسط</option>
+              <option>پایین</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>مسئول اصلاح</label
+            ><select>
+              <option>محاسب</option>
+              <option>کارمند آرشیف</option>
+            </select>
+          </div>
+        </div>
+        <div class="modalfoot">
+          <button
+            class="btn primary"
+            onclick="
+              closeModals();
+              notify('ایراد نمونه ثبت شد.');
+            "
+          >
+            ثبت ایراد</button
+          ><button class="btn" onclick="closeModals()">انصراف</button>
+        </div>
+      </div>
+    </div>
+    <div class="modalback" id="userModal">
+      <div class="modal">
+        <h3>افزودن کاربر</h3>
+        <div class="field">
+          <label>نام کاربر</label><input placeholder="نام و تخلص" />
+        </div>
+        <div class="field">
+          <label>ایمیل</label><input placeholder="user@example.com" />
+        </div>
+        <div class="field">
+          <label>نقش</label
+          ><select>
+            <option>محاسب ساختمانی</option>
+            <option>ناظر تخنیکی</option>
+            <option>کارمند آرشیف</option>
+            <option>مدیر شرکت</option>
+          </select>
+        </div>
+        <div class="modalfoot">
+          <button
+            class="btn primary"
+            onclick="
+              closeModals();
+              notify('کاربر نمونه اضافه شد.');
+            "
+          >
+            افزودن</button
+          ><button class="btn" onclick="closeModals()">انصراف</button>
+        </div>
+      </div>
+    </div>
+    <div class="modalback" id="paymentModal">
+      <div class="modal">
+        <h3>ثبت پرداخت</h3>
+        <div class="field">
+          <label>پروژه</label
+          ><select>
+            <option>ساختمان آریا</option>
+            <option>منزل احمدی</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>مبلغ پرداخت (افغانی)</label
+          ><input type="number" placeholder="مبلغ" />
+        </div>
+        <div class="field">
+          <label>تاریخ پرداخت</label
+          ><input type="text" placeholder="۱۴۰۵/۱۰/۰۱" />
+        </div>
+        <div class="modalfoot">
+          <button
+            class="btn primary"
+            onclick="
+              closeModals();
+              notify('پرداخت نمونه ثبت شد.');
+            "
+          >
+            ثبت پرداخت</button
+          ><button class="btn" onclick="closeModals()">انصراف</button>
+        </div>
+      </div>
+    </div>
+    <div
+      id="toast"
+      style="
+        position: fixed;
+        bottom: 22px;
+        left: 22px;
+        background: #17365b;
+        color: #fff;
+        padding: 12px 17px;
+        border-radius: 9px;
+        box-shadow: var(--shadow);
+        font-size: 12px;
+        opacity: 0;
+        pointer-events: none;
+        transition: 0.25s;
+        z-index: 50;
+      "
+    ></div>
+    <script>
+      const titles = {
+        dashboard: "داشبورد",
+        projects: "پروژه‌ها",
+        projectDetail: "جزئیات پروژه",
+        clients: "مشتریان",
+        documents: "اسناد و فایل‌ها",
+        checklist: "چک‌لیست تخنیکی",
+        issues: "بررسی و ایرادات",
+        team: "کاربران و نقش‌ها",
+        finance: "قرارداد و پرداخت",
+        reports: "گزارش‌ها",
+        notifications: "اعلان‌ها",
+        settings: "تنظیمات",
+        client: "پنل مشتری",
+      };
+      function go(id) {
+        document
+          .querySelectorAll(".panel")
+          .forEach((p) => p.classList.remove("active"));
+        const el = document.getElementById(id);
+        if (el) el.classList.add("active");
+        document
+          .querySelectorAll(".nav button")
+          .forEach((b) =>
+            b.classList.toggle(
+              "active",
+              b.dataset.page === id ||
+                (id === "projectDetail" && b.dataset.page === "projects"),
+            ),
+          );
+        document.getElementById("crumb").textContent =
+          "فضای کاری / " + (titles[id] || "جزئیات");
+        document.getElementById("sidebar").classList.remove("open");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+      document
+        .querySelectorAll(".nav button")
+        .forEach((b) => b.addEventListener("click", () => go(b.dataset.page)));
+      document.getElementById("menuBtn").onclick = () =>
+        document.getElementById("sidebar").classList.toggle("open");
+      document.querySelectorAll("[data-tab]").forEach((b) =>
+        b.addEventListener("click", () => {
+          document
+            .querySelectorAll("[data-tab]")
+            .forEach((x) => x.classList.remove("active"));
+          b.classList.add("active");
+          document
+            .querySelectorAll(".tabcontent")
+            .forEach((x) => (x.style.display = "none"));
+          document.getElementById(b.dataset.tab).style.display = "block";
+        }),
+      );
+      function openModal(id) {
+        document.getElementById(id).classList.add("show");
+      }
+      function closeModals() {
+        document
+          .querySelectorAll(".modalback")
+          .forEach((m) => m.classList.remove("show"));
+      }
+      document.querySelectorAll(".modalback").forEach((m) =>
+        m.addEventListener("click", (e) => {
+          if (e.target === m) closeModals();
+        }),
+      );
+      let toastTimer;
+      function notify(msg) {
+        const t = document.getElementById("toast");
+        t.textContent = msg;
+        t.style.opacity = 1;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => (t.style.opacity = 0), 2800);
+      }
+      function addProject() {
+        const n = document.getElementById("newProjectName").value.trim();
+        if (!n) {
+          notify("لطفاً نام پروژه را وارد کنید.");
+          return;
+        }
+        const tr = document.createElement("tr");
+        tr.innerHTML = `<td>PRJ-جدید</td><td><b>${n.replace(/[<>]/g, "")}</b></td><td>مشتری نمونه</td><td>رهایشی</td><td>تعیین نشده</td><td><span class="status s-blue">ثبت اولیه</span></td><td>۰٪</td><td><button class="btn soft" onclick="go('projectDetail')">جزئیات</button></td>`;
+        document.querySelector("#projectTable tbody").prepend(tr);
+        closeModals();
+        document.getElementById("newProjectName").value = "";
+        notify("پروژه در همین پیش‌نمایش اضافه شد؛ ذخیره دائمی نیست.");
+        go("projects");
+      }
+      document
+        .getElementById("projectSearch")
+        .addEventListener("input", filterProjects);
+      document
+        .getElementById("projectFilter")
+        .addEventListener("change", filterProjects);
+      function filterProjects() {
+        const q = document.getElementById("projectSearch").value.toLowerCase();
+        const f = document.getElementById("projectFilter").value;
+        document.querySelectorAll("#projectTable tbody tr").forEach((r) => {
+          const txt = r.innerText.toLowerCase();
+          r.style.display =
+            (!q || txt.includes(q)) && (!f || txt.includes(f)) ? "" : "none";
+        });
+      }
+      document.getElementById("roleSelect").addEventListener("change", (e) => {
+        const role = e.target.value;
+        const labels = {
+          manager: "مدیر شرکت",
+          calculator: "محاسب ساختمانی",
+          reviewer: "ناظر تخنیکی",
+          archive: "کارمند آرشیف",
+          client: "مشتری",
+        };
+        notify(
+          "نقش نمایشی تغییر کرد: " +
+            labels[role] +
+            "؛ این تغییر صرفاً برای نمایش است.",
+        );
+        if (role === "client") go("client");
+        else if (role === "reviewer") go("checklist");
+        else if (role === "archive") go("documents");
+        else if (role === "calculator") go("projects");
+        else go("dashboard");
+      });
+      function sendClientMessage() {
+        const v = document.getElementById("clientMessage").value.trim();
+        if (!v) {
+          notify("لطفاً متن پیام را بنویسید.");
+          return;
+        }
+        document.getElementById("clientMessage").value = "";
+        notify("پیام در پیش‌نمایش ارسال شد؛ به سرور وصل نیست.");
+      }
+    </script>
+  </body>
+</html>
